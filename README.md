@@ -8,7 +8,7 @@ Code release prepared from the authors' experimental project, with the four scri
 
 ## Release status
 
-The portable entry points and configuration have passed static and dependency-free checks. **Full GPU training and all published ASR results have not been revalidated.** Model weights are distributed separately in the [D2A Google Drive folder](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6). Download the CD/FD surrogate and BIA initialization checkpoints before training. See the checkpoint inventory for paths. VGG19 uses the non-fog CD checkpoint and ResNet152 uses the dac152_cc1_8 ImageNet CD checkpoint.
+The portable entry points and configuration have passed static and dependency-free checks. **Full GPU training and all published ASR results have not been revalidated.** Model weights are distributed separately in the [D2A Google Drive folder](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6). Download the CD/FD surrogate and BIA initialization checkpoints before training. See the checkpoint inventory for paths.
 
 The public entry points cover D2A generator fine-tuning, seven cross-domain targets, and torchvision ImageNet CNN evaluation. CLIP, baselines, ablations, and surrogate-preparation experiments are preserved as reference code under `archive/`; they are not advertised as tested commands.
 
