@@ -42,25 +42,6 @@ class SCNorm(nn.Module):
             
         return x * self.weight + self.bias
 
-def ccnorm_beta(residual, bn, weight_logits, T: float):
-    norm = F.batch_norm(
-        residual, bn.running_mean, bn.running_var,
-        None, None, bn.training, bn.momentum, bn.eps
-    )
-
-    mean = torch.mean(residual, dim=(0, 2, 3), keepdim=True) if bn.training \
-        else bn.running_mean.view(1, -1, 1, 1)
-
-    w = F.softmax(weight_logits / T, dim=0)  # w[0] == beta1
-    biased_residual = residual - mean * w[0]
-
-    phase, _ = decompose(biased_residual, 'phase')
-    _, norm_amp = decompose(norm, 'amp')
-
-    out = compose(phase, norm_amp)
-    out = out * bn.weight.view(1, -1, 1, 1) + bn.bias.view(1, -1, 1, 1)
-    return out
-
 def ccnorm(residual, bn, weight):
     norm = F.batch_norm(
         residual, bn.running_mean, bn.running_var,
@@ -70,23 +51,6 @@ def ccnorm(residual, bn, weight):
     weight = F.softmax(weight/1e-6, dim=0)
     biased_residual = residual - mean * weight[0]
     phase, _ = decompose(biased_residual, 'phase')
-    _, norm_amp = decompose(norm, 'amp')
-
-    residual = compose(
-        phase,
-        norm_amp
-    )
-    
-    residual = residual * bn.weight.view(1, -1, 1, 1) + bn.bias.view(1, -1, 1, 1)
-    return residual
-
-
-def pcnorm(residual, bn):
-    norm = F.batch_norm(
-        residual, bn.running_mean, bn.running_var,
-        None, None, bn.training, bn.momentum, bn.eps)
-
-    phase, _ = decompose(residual, 'phase')
     _, norm_amp = decompose(norm, 'amp')
 
     residual = compose(
@@ -397,152 +361,6 @@ class BottleneckCC1(nn.Module):
         return out
 
 
-class BottleneckPC3(nn.Module):
-    expansion = 4
-
-    def __init__(self, 
-        inplanes,
-        planes,
-        stride = 1,
-        downsample = None,
-        groups = 1,
-        base_width = 64,
-        dilation = 1,
-        norm_layer = None,
-    ):
-        super().__init__()
-        self.conv1 = nn.Conv2d(inplanes, planes, kernel_size=1, bias=False)
-        
-        self.bn1 = nn.BatchNorm2d(planes)
-        self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=stride,
-                               padding=1, bias=False)
-        self.bn2 = nn.BatchNorm2d(planes)
-        self.conv3 = nn.Conv2d(planes, planes * self.expansion, kernel_size=1, bias=False)
-        self.bn3 = nn.BatchNorm2d(planes * self.expansion)
-        self.relu = nn.ReLU(inplace=True)
-        self.downsample = downsample
-        self.stride = stride
-
-    def forward(self, x):
-        residual = x
-
-        out = self.conv1(x)
-        out = self.bn1(out)
-        out = self.relu(out)
-        out = self.conv2(out)
-        out = self.bn2(out)
-        out = self.relu(out)
-        out = self.conv3(out)
-        if self.downsample is not None:
-            out = pcnorm(out, self.bn3)
-        else:
-            out = self.bn3(out)
-        if self.downsample is not None:
-            residual = self.downsample(x)
-
-        out += residual
-        out = self.relu(out)
-        return out
-
-
-class BottleneckPC2(nn.Module):
-    expansion = 4
-
-    def __init__(self, 
-        inplanes,
-        planes,
-        stride = 1,
-        downsample = None,
-        groups = 1,
-        base_width = 64,
-        dilation = 1,
-        norm_layer = None,
-    ):
-        super().__init__()
-        self.conv1 = nn.Conv2d(inplanes, planes, kernel_size=1, bias=False)
-        
-        self.bn1 = nn.BatchNorm2d(planes)
-        self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=stride,
-                               padding=1, bias=False)
-        self.bn2 = nn.BatchNorm2d(planes)
-        self.conv3 = nn.Conv2d(planes, planes * self.expansion, kernel_size=1, bias=False)
-        self.bn3 = nn.BatchNorm2d(planes * self.expansion)
-        self.relu = nn.ReLU(inplace=True)
-        self.downsample = downsample
-        self.stride = stride
-
-    def forward(self, x):
-        residual = x
-
-        out = self.conv1(x)
-        out = self.bn1(out)
-        out = self.relu(out)
-        out = self.conv2(out)
-        if self.downsample is not None:
-            out = pcnorm(out, self.bn2)
-        else:
-            out = self.bn2(out)
-        out = self.relu(out)
-        out = self.conv3(out)
-        out = self.bn3(out)
-
-        if self.downsample is not None:
-            residual = self.downsample(x)
-
-        out += residual
-        out = self.relu(out)
-        return out
-
-
-class BottleneckPC1(nn.Module):
-    expansion = 4
-
-    def __init__(self, 
-        inplanes,
-        planes,
-        stride = 1,
-        downsample = None,
-        groups = 1,
-        base_width = 64,
-        dilation = 1,
-        norm_layer = None,
-    ):
-        super().__init__()
-        self.conv1 = nn.Conv2d(inplanes, planes, kernel_size=1, bias=False)
-        
-        self.bn1 = nn.BatchNorm2d(planes)
-        self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=stride,
-                               padding=1, bias=False)
-        self.bn2 = nn.BatchNorm2d(planes)
-        self.conv3 = nn.Conv2d(planes, planes * self.expansion, kernel_size=1, bias=False)
-        self.bn3 = nn.BatchNorm2d(planes * self.expansion)
-        self.relu = nn.ReLU(inplace=True)
-        self.downsample = downsample
-        self.stride = stride
-
-    def forward(self, x):
-        residual = x
-
-        out = self.conv1(x)
-        if self.downsample is not None: 
-            out = pcnorm(out, self.bn1)
-        else:
-            out = self.bn1(out)
-        out = self.relu(out)
-        out = self.conv2(out)
-        out = self.bn2(out)
-        out = self.relu(out)
-        out = self.conv3(out)
-        out = self.bn3(out)
-
-        if self.downsample is not None:
-            residual = self.downsample(x)
-
-        out += residual
-        out = self.relu(out)
-        return out
-
-
 class DAC(models.ResNet):
     """ResNets without fully connected layer"""
 
@@ -625,18 +443,6 @@ def DAC50_CC1(pretrained=True, progress=True, **kwargs):
                    **kwargs)
 
 
-def DAC50_PC1(pretrained=True, progress=True, **kwargs):
-    r"""ResNet-50 model from
-    `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_
-
-    Args:
-        pretrained (bool): If True, returns a model pre-trained on ImageNet
-        progress (bool): If True, displays a progress bar of the download to stderr
-    """
-    return _dac('resnet50', BottleneckPC1, [3, 4, 6, 3], pretrained, progress,
-                   **kwargs)
-
-
 def DAC50_CC3(pretrained=True, progress=True, **kwargs):
     r"""ResNet-50 model from
     `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_
@@ -646,18 +452,6 @@ def DAC50_CC3(pretrained=True, progress=True, **kwargs):
         progress (bool): If True, displays a progress bar of the download to stderr
     """
     return _dac('resnet50', BottleneckCC3, [3, 4, 6, 3], pretrained, progress,
-                   **kwargs)
-
-
-def DAC50_PC3(pretrained=True, progress=True, **kwargs):
-    r"""ResNet-50 model from
-    `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_
-
-    Args:
-        pretrained (bool): If True, returns a model pre-trained on ImageNet
-        progress (bool): If True, displays a progress bar of the download to stderr
-    """
-    return _dac('resnet50', BottleneckPC3, [3, 4, 6, 3], pretrained, progress,
                    **kwargs)
 
 
@@ -672,17 +466,6 @@ def DAC50_CC2(pretrained=True, progress=True, **kwargs):
     return _dac('resnet50', BottleneckCC2, [3, 4, 6, 3], pretrained, progress,
                    **kwargs)
 
-
-def DAC50_PC2(pretrained=True, progress=True, **kwargs):
-    r"""ResNet-50 model from
-    `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_
-
-    Args:
-        pretrained (bool): If True, returns a model pre-trained on ImageNet
-        progress (bool): If True, displays a progress bar of the download to stderr
-    """
-    return _dac('resnet50', BottleneckPC2, [3, 4, 6, 3], pretrained, progress,
-                   **kwargs)
 
 def DAC152_CC1(pretrained=True, progress=True, **kwargs):
     r"""ResNet-50 model from

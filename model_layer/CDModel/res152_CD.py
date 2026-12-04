@@ -2,7 +2,7 @@
 """ Adapted VGG pytorch model that used as surrogate. """
 import torchvision.models as models
 import torch
-from DAC.model import Classifier, DAC50, DAC50_CC3, DAC50_PC3, DAC50_CC2, DAC50_PC2, DAC50_CC1, DAC50_PC1, DAC152_CC1
+from DAC.model import Classifier, DAC152_CC1
 
 class Resnet152(torch.nn.Module):
 
