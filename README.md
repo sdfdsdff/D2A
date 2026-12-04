@@ -19,15 +19,8 @@ Arrange the **50,000-image ImageNet validation set** as `data/imagenet/val/<clas
 
 ## Environment
 
-Use Python 3.11 and an isolated environment. `requirements.txt` is a proposed compatibility baseline, not a recovered or GPU-tested experiment environment.
-
-```bash
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python check_assets.py
-```
+- Python 3.10.14
+- PyTorch 2.4.1
 
 ## Train
 
