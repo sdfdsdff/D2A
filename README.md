@@ -32,8 +32,6 @@ For dataset and BIA pretrained generator downloads, refer to the [BIA paper's so
 3. Retain the BIA initialization checkpoints in `checkpoints/bia/<backbone>/netG_BIA_0.pth`. Training intentionally requires initialization; it does not silently start from random weights.
 4. Copy `configs/paths.example.json` to `configs/paths.local.json` and set dataset and target checkpoint locations for evaluation. Relative paths resolve against this release directory. Coarse datasets use torchvision's standard test split. Fine-grained data uses the copied `test.txt` annotations (one-based labels).
 
-Images and the publisher PDF are not bundled. Checkpoint and dataset payloads are excluded from Git. Dataset classes and checkpoint label order must match; do not reorganize ImageNet validation labels arbitrarily.
-
 ## Train
 
 ```bash
