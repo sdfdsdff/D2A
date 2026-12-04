@@ -8,26 +8,6 @@ The portable entry points and configuration have passed static and dependency-fr
 
 The public entry points cover D2A generator fine-tuning, seven cross-domain targets, and torchvision ImageNet CNN evaluation. CLIP, baselines, ablations, and surrogate-preparation experiments are preserved as reference code under `archive/`; they are not advertised as tested commands.
 
-## Layout
-
-```text
-train.py                       Unified four-backbone generator fine-tuning
-evaluate.py                    Cross-domain / ImageNet evaluation; JSON metrics
-check_assets.py                Dependency-free asset inventory
-generator.py                   Copied BIA generator architecture
-model_layer/                   Eight copied CD/FD feature wrappers
-DAC/model.py                   Copied SCM/CCM definitions
-d2a/                           Configuration and target-model loading
-configs/                       Paper presets and editable dataset paths
-archive/best_result_py/         Four byte-for-byte original result scripts
-archive/experiments/            Original baselines, ablations, evaluation scripts
-archive/preparation/            Original DAC/DenseNet/Response preparation code
-checkpoints/                   Local weights, excluded from Git
-docs/                          Mapping, provenance, checks and missing assets
-tests/                         CLI, configuration, metric and optional tensor tests
-tools/                         Local asset copying and integrity verification
-```
-
 ## Environment
 
 Use Python 3.11 and an isolated environment. `requirements.txt` is a proposed compatibility baseline, not a recovered or GPU-tested experiment environment.
