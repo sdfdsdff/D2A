@@ -4,8 +4,6 @@ Code release prepared from the authors' experimental project, with the four scri
 
 **Paper:** Lifeng Huang, Wenyong Feng, Han Wang, Haoxing Liu, Chen Wan, and Qiong Huang. *IEEE Transactions on Circuits and Systems for Video Technology*, 36(10), 2026. DOI: `10.1109/TCSVT.2026.3705137`.
 
-[中文复现指南](README_zh.md) · [Implementation mapping and changes](docs/REPRODUCIBILITY.md) · [Required checkpoints](docs/CHECKPOINTS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
 ## Release status
 
 The portable entry points and configuration have passed static and dependency-free checks. **Full GPU training and all published ASR results have not been revalidated.** Model weights are distributed separately in the [D2A Google Drive folder](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6). Download the CD/FD surrogate and BIA initialization checkpoints before training. See the checkpoint inventory for paths.
