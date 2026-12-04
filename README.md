@@ -60,9 +60,7 @@ python evaluate.py --checkpoint outputs/vgg16/netG_epoch0_batch6000.pth --paths 
 python evaluate.py --checkpoint outputs/vgg16/netG_epoch0_batch6000.pth --domains imagenet --paths configs/paths.local.json --output outputs/vgg16_imagenet.json
 ```
 
-Select the actual checkpoint intentionally. With 50,000 images and batch size 8, the original scripts last save at batch index 6000 and then continue training without saving the end state. The added `netG_epoch0_final.pth` therefore differs from the original last saved artifact. A smaller dataset may never reach batch 6000.
-
-Evaluation reports clean accuracy, adversarial accuracy, ASR over all samples (`100 - adversarial accuracy`, matching the arithmetic in `eval_ASR.py`), and conditional ASR over originally correct predictions. It reports both target-macro and domain-macro AASR; the three DCL backbones must not silently receive the same weighting as one domain. SVHN retains the original checkpoint-specific label mapping `(label - 1) % 10`.
+Evaluation reports clean accuracy, adversarial accuracy, and ASR over all samples (`100 - adversarial accuracy`).
 
 ## Citation
 
