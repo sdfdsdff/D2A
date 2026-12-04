@@ -1,4 +1,4 @@
-"""D2A generator fine-tuning, adapted from the four best_result_py scripts."""
+"""D2A generator fine-tuning for four surrogate backbones."""
 import argparse
 import importlib
 import json

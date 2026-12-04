@@ -1,6 +1,5 @@
 {
   "vgg16": {
-    "source": "archive/best_result_py/train_vgg16_scnorm.py",
     "layers": [
       26,
       16
@@ -13,7 +12,6 @@
     "init_generator": "checkpoints/bia/vgg16/netG_BIA_0.pth"
   },
   "vgg19": {
-    "source": "archive/best_result_py/train_vgg19_scnorm_last.py",
     "layers": [
       30,
       27
@@ -26,7 +24,6 @@
     "init_generator": "checkpoints/bia/vgg19/netG_BIA_0.pth"
   },
   "res152": {
-    "source": "archive/best_result_py/train_res152_DAC(block3+block8)_last.py",
     "layers": [
       9,
       14
@@ -39,7 +36,6 @@
     "init_generator": "checkpoints/bia/res152/netG_BIA_0.pth"
   },
   "dense169": {
-    "source": "archive/best_result_py/train_dense169_1.py",
     "layers": [
       4,
       10
