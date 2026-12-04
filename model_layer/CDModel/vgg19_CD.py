@@ -2,7 +2,7 @@
 import torch
 from torch import nn
 from torchvision.models import vgg19
-from DAC.model import SCM
+from SCM_CCM_Module.model import SCM
 
 def vgg19_sc(pretrained=False):
     model = vgg19(pretrained=pretrained)

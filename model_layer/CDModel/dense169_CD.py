@@ -5,7 +5,7 @@ import torchvision.models as models
 import torch
 from torch import nn
 from torchvision.models.densenet import _DenseLayer, _DenseBlock
-from DAC.model import SCM, CCM
+from SCM_CCM_Module.model import CCM
 
 class DenseLayerWithCCNorm_new(nn.Module):
 

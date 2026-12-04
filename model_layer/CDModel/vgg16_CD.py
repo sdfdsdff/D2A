@@ -4,7 +4,7 @@ import torchvision.models as models
 import torch
 from torch import nn
 from torchvision.models import vgg16
-from DAC.model import SCM
+from SCM_CCM_Module.model import SCM
 
 def vgg16_sc(pretrained=False):
     model = vgg16(pretrained=pretrained)
