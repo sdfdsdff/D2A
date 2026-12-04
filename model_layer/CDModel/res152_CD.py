@@ -2,13 +2,13 @@
 """ Adapted VGG pytorch model that used as surrogate. """
 import torchvision.models as models
 import torch
-from SCM_CCM_Module.model import Classifier, DAC152_CC1
+from SCM_CCM_Module.model import Classifier, SCM_CCM_ResNet152
 
 class Resnet152(torch.nn.Module):
 
     def __init__(self, checkpoint):
         super(Resnet152, self).__init__()
-        backbone = DAC152_CC1()
+        backbone = SCM_CCM_ResNet152()
         self.model = Classifier(backbone, 1000)
         self.model.load_state_dict(torch.load(checkpoint, weights_only=True, map_location='cpu'))
         features = []
