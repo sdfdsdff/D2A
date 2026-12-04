@@ -5,7 +5,7 @@ import torchvision.models as models
 import torch
 from torch import nn
 from torchvision.models.densenet import _DenseLayer, _DenseBlock
-from DAC.model import SCNorm, ccnorm
+from DAC.model import SCM, CCM
 
 class DenseLayerWithCCNorm_new(nn.Module):
 
@@ -25,7 +25,7 @@ class DenseLayerWithCCNorm_new(nn.Module):
         out = self.norm1(concated)
         out = torch.relu(out)
         out = self.conv1(out)
-        out = ccnorm(out, self.norm2, self.ccnorm_weight)
+        out = CCM(out, self.norm2, self.ccnorm_weight)
         out = torch.relu(out)
         out = self.conv2(out)
         return out

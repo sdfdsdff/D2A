@@ -12,7 +12,7 @@ import torch.nn.functional as F
 import random
 
 
-class SCNorm(nn.Module):
+class SCM(nn.Module):
     def __init__(self, channels, channel_first=True):
         super().__init__()
         self.channels = channels
@@ -42,7 +42,7 @@ class SCNorm(nn.Module):
             
         return x * self.weight + self.bias
 
-def ccnorm(residual, bn, weight):
+def CCM(residual, bn, weight):
     norm = F.batch_norm(
         residual, bn.running_mean, bn.running_var,
         None, None, bn.training, bn.momentum, bn.eps)
@@ -205,7 +205,7 @@ class Bottleneck(nn.Module):
 
         if self.downsample is not None:
             residual = self.downsample[0](x)
-            residual = ccnorm(residual, self.downsample[1], self.weight)
+            residual = CCM(residual, self.downsample[1], self.weight)
 
         out += residual
         out = self.relu(out)
@@ -250,7 +250,7 @@ class BottleneckCC3(nn.Module):
         out = self.relu(out)
         out = self.conv3(out)
         if self.downsample is not None:
-            out = ccnorm(out, self.bn3, self.weight)
+            out = CCM(out, self.bn3, self.weight)
         else:
             out = self.bn3(out)
         if self.downsample is not None:
@@ -295,7 +295,7 @@ class BottleneckCC2(nn.Module):
         out = self.relu(out)
         out = self.conv2(out)
         if self.downsample is not None:
-            out = ccnorm(out, self.bn2, self.weight)
+            out = CCM(out, self.bn2, self.weight)
         else:
             out = self.bn2(out)
         out = self.relu(out)
@@ -342,18 +342,18 @@ class BottleneckCC1(nn.Module):
         # feature_source = out
         # out = self.bn1(out)
         if self.downsample is not None:
-            out = ccnorm(out, self.bn1, self.weight)
+            out = CCM(out, self.bn1, self.weight)
             # feature_cc1 = out
         else:
             out = self.bn1(out)
         out = self.relu(out)
         out = self.conv2(out)
-        # out = ccnorm(out, self.bn2, self.weight)
+        # out = CCM(out, self.bn2, self.weight)
         out = self.bn2(out)
         out = self.relu(out)
         out = self.conv3(out)
         out = self.bn3(out)
-        # out = ccnorm(out, self.bn3, self.weights3)
+        # out = CCM(out, self.bn3, self.weights3)
         if self.downsample is not None:
             residual = self.downsample(x)
         out += residual
@@ -369,7 +369,7 @@ class DAC(models.ResNet):
         self._out_features = self.fc.in_features
         self.resnorm = False
         self.norms = nn.ModuleList([
-            SCNorm(c) for c in [256, 512, 1024]])
+            SCM(c) for c in [256, 512, 1024]])
         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
 
     def forward(self, x):

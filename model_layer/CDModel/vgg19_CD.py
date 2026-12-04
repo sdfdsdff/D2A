@@ -2,7 +2,7 @@
 import torch
 from torch import nn
 from torchvision.models import vgg19
-from DAC.model import SCNorm
+from DAC.model import SCM
 
 def vgg19_sc(pretrained=False):
     model = vgg19(pretrained=pretrained)
@@ -13,7 +13,7 @@ def vgg19_sc(pretrained=False):
     for layer in features:
         new_features.append(layer)
         if isinstance(layer, nn.MaxPool2d):
-            new_features.append(SCNorm(channels[pool_idx], channel_first=True))
+            new_features.append(SCM(channels[pool_idx], channel_first=True))
             pool_idx += 1
     model.features = nn.Sequential(*new_features)
     return model
