@@ -2,11 +2,13 @@
 
 **Paper:** Lifeng Huang, Wenyong Feng, Han Wang, Haoxing Liu, Chen Wan, and Qiong Huang. *IEEE Transactions on Circuits and Systems for Video Technology*, 36(10), 2026. DOI: `10.1109/TCSVT.2026.3705137`.
 
-## Release status
+## Model weights
 
-The portable entry points and configuration have passed static and dependency-free checks. Model weights are distributed separately in the [D2A Google Drive folder](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6). Download the CD/FD surrogate and BIA initialization checkpoints before training. See `configs/presets.json` for paths.
+Download model weights from [Google Drive](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6) and place them under this repository's `checkpoints/` directory, preserving the Drive folder structure:
 
-The public entry points cover D2A generator fine-tuning, seven cross-domain targets, and torchvision ImageNet CNN evaluation. CLIP, baselines, ablations, and surrogate-preparation experiments are preserved as reference code under `archive/`; they are not advertised as tested commands.
+- `surrogates/*.pth` → `checkpoints/surrogates/`
+- `bia/<backbone>/netG_BIA_0.pth` → `checkpoints/bia/<backbone>/`
+- `generators/<backbone>/*.pth` → `checkpoints/generators/<backbone>/`
 
 ## Environment
 
