@@ -4,11 +4,12 @@
 
 ## Model weights
 
-Download model weights from [Google Drive](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6) and place them under this repository's `checkpoints/` directory, preserving the Drive folder structure:
+Download the D2A model weights from [Google Drive](https://drive.google.com/drive/folders/1HYxVnMnW6gBHiwQw-maDFSB3W9KEfOQ6) and place them under this repository's `checkpoints/` directory:
 
 - `surrogates/*.pth` → `checkpoints/surrogates/`
-- `bia/<backbone>/netG_BIA_0.pth` → `checkpoints/bia/<backbone>/`
 - `generators/<backbone>/*.pth` → `checkpoints/generators/<backbone>/`
+
+For BIA pretrained generator weights, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack). Place them at `checkpoints/bia/<backbone>/netG_BIA_0.pth` before training.
 
 ## Environment
 
@@ -25,14 +26,11 @@ python check_assets.py
 
 For GPU execution, install a torch/torchvision build matching your CUDA driver. Default training device is `cuda:0`; `--device cpu` is available for functional checks. ImageNet backbone constructors may download standard torchvision pretrained weights on first use.
 
-## Prepare data and weights
+## Dataset
 
-For dataset and BIA pretrained generator downloads, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack).
+For dataset downloads, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack).
 
-1. Arrange the **50,000-image ImageNet validation set** in `ImageFolder` form: `data/imagenet/val/<class>/<image>`. This is the generator training source used in the paper.
-2. Place the eight CD/FD surrogate checkpoints at the paths in `configs/presets.json`, or pass `--cd-checkpoint` and `--fd-checkpoint` explicitly.
-3. Retain the BIA initialization checkpoints in `checkpoints/bia/<backbone>/netG_BIA_0.pth`. Training intentionally requires initialization; it does not silently start from random weights.
-4. Copy `configs/paths.example.json` to `configs/paths.local.json` and set dataset and target checkpoint locations for evaluation. Relative paths resolve against this release directory. Coarse datasets use torchvision's standard test split. Fine-grained data uses the copied `test.txt` annotations (one-based labels).
+Arrange the **50,000-image ImageNet validation set** as `data/imagenet/val/<class>/<image>` for generator training. For evaluation, copy `configs/paths.example.json` to `configs/paths.local.json` and set the dataset and target checkpoint paths.
 
 ## Train
 
