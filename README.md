@@ -75,7 +75,3 @@ Evaluation reports clean accuracy, adversarial accuracy, ASR over all samples (`
   doi={10.1109/TCSVT.2026.3705137}
 }
 ```
-
-## Attribution
-
-The original Alibaba-AAIG MIT license is retained unchanged. The project builds on BIA, DCL, and the content/style-control implementation supplied in the source tree. Consult `THIRD_PARTY_NOTICES.md` before redistribution. No new author copyright owner or third-party license has been invented.
