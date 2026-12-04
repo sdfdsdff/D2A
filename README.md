@@ -1,7 +1,5 @@
 # D2A: Exploring Cross-Domain Transferable Attacks via Decoupling Features
 
-Code release prepared from the authors' experimental project, with the four scripts in `best_result_py` as the primary implementation reference.
-
 **Paper:** Lifeng Huang, Wenyong Feng, Han Wang, Haoxing Liu, Chen Wan, and Qiong Huang. *IEEE Transactions on Circuits and Systems for Video Technology*, 36(10), 2026. DOI: `10.1109/TCSVT.2026.3705137`.
 
 ## Release status
