@@ -1,0 +1,10 @@
+# Proposed compatible baseline, NOT the recovered original experiment lockfile.
+# Install a matching torch/torchvision CUDA build separately when needed.
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+Pillow==10.4.0
+pandas==2.2.3
+scipy==1.14.1
+pretrainedmodels==0.7.4
+tqdm==4.67.1

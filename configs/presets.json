@@ -1,0 +1,54 @@
+{
+  "vgg16": {
+    "source": "archive/best_result_py/train_vgg16_scnorm.py",
+    "layers": [
+      26,
+      16
+    ],
+    "class": "Vgg16",
+    "cd_module": "model_layer.DAC_model_all_layer.vgg16_all_layer_scnorm",
+    "fd_module": "model_layer.shot_noise.Vgg16_all_layer_shot_noise_Finetune",
+    "cd_checkpoint": "checkpoints/surrogates/vgg16_cd.pth",
+    "fd_checkpoint": "checkpoints/surrogates/vgg16_fd.pth",
+    "init_generator": "checkpoints/bia/vgg16/netG_BIA_0.pth"
+  },
+  "vgg19": {
+    "source": "archive/best_result_py/train_vgg19_scnorm_last.py",
+    "layers": [
+      30,
+      27
+    ],
+    "class": "Vgg19",
+    "cd_module": "model_layer.DAC_model_all_layer.vgg19_all_layer_scnorm",
+    "fd_module": "model_layer.shot_noise.vgg19_all_layer_shot_noise",
+    "cd_checkpoint": "checkpoints/surrogates/vgg19_cd.pth",
+    "fd_checkpoint": "checkpoints/surrogates/vgg19_fd.pth",
+    "init_generator": "checkpoints/bia/vgg19/netG_BIA_0.pth"
+  },
+  "res152": {
+    "source": "archive/best_result_py/train_res152_DAC(block3+block8)_last.py",
+    "layers": [
+      9,
+      14
+    ],
+    "class": "Resnet152",
+    "cd_module": "model_layer.DAC_model_all_layer.Res152_all_layer_cc1_direct",
+    "fd_module": "model_layer.shot_noise.Res152_all_layer_shot_noise_Finetune",
+    "cd_checkpoint": "checkpoints/surrogates/res152_cd.pth",
+    "fd_checkpoint": "checkpoints/surrogates/res152_fd.pth",
+    "init_generator": "checkpoints/bia/res152/netG_BIA_0.pth"
+  },
+  "dense169": {
+    "source": "archive/best_result_py/train_dense169_1.py",
+    "layers": [
+      4,
+      10
+    ],
+    "class": "Dense169",
+    "cd_module": "model_layer.DenseNet169_CCM_conv1",
+    "fd_module": "model_layer.shot_noise.Dense169_all_layer_shot_noise",
+    "cd_checkpoint": "checkpoints/surrogates/dense169_cd.pth",
+    "fd_checkpoint": "checkpoints/surrogates/dense169_fd.pth",
+    "init_generator": "checkpoints/bia/dense169/netG_BIA_0.pth"
+  }
+}

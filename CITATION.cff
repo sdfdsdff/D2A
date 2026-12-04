@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper."
+title: "Exploring Cross-Domain Transferable Attacks via Decoupling Features"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Lifeng
+  - family-names: Feng
+    given-names: Wenyong
+  - family-names: Wang
+    given-names: Han
+  - family-names: Liu
+    given-names: Haoxing
+  - family-names: Wan
+    given-names: Chen
+  - family-names: Huang
+    given-names: Qiong
+preferred-citation:
+  type: article
+  title: "Exploring Cross-Domain Transferable Attacks via Decoupling Features"
+  authors:
+    - family-names: Huang
+      given-names: Lifeng
+    - family-names: Feng
+      given-names: Wenyong
+    - family-names: Wang
+      given-names: Han
+    - family-names: Liu
+      given-names: Haoxing
+    - family-names: Wan
+      given-names: Chen
+    - family-names: Huang
+      given-names: Qiong
+  journal: "IEEE Transactions on Circuits and Systems for Video Technology"
+  volume: 36
+  issue: 10
+  year: 2026
+  doi: "10.1109/TCSVT.2026.3705137"

@@ -1,0 +1,12 @@
+{
+  "imagenet_val": "data/imagenet/val",
+  "coarse_data": "data/pytorch",
+  "target_weights": "checkpoints/targets/coarse",
+  "dcl_weights": "checkpoints/targets/dcl",
+  "CUB_images": "data/CUB/CUB_200_2011/images",
+  "CUB_annotations": "DCL_finegrained/datasets/CUB",
+  "STCAR_images": "data/STCAR/car_ims",
+  "STCAR_annotations": "DCL_finegrained/datasets/STCAR",
+  "AIR_images": "data/AIR/fgvc-aircraft-2013b/data/images",
+  "AIR_annotations": "DCL_finegrained/datasets/AIR"
+}

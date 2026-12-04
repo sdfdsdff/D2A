@@ -1,0 +1,82 @@
+[
+  {
+    "backbone": "vgg16",
+    "role": "cd",
+    "source_wrapper": "model_layer/DAC_model_all_layer/vgg16_all_layer_scnorm.py",
+    "original_paths": [
+      "/nfs/test/DAC/logs/vgg16_ccnorm/ImageNet/checkpoints/best.pth"
+    ],
+    "release_path": "checkpoints/surrogates/vgg16_cd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "vgg16",
+    "role": "fd",
+    "source_wrapper": "model_layer/shot_noise/Vgg16_all_layer_shot_noise_Finetune.py",
+    "original_paths": [
+      "/nfs/test/model/VGG16_finetune/FineVGG16_shot_noise_val_1000.pth"
+    ],
+    "release_path": "checkpoints/surrogates/vgg16_fd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "vgg19",
+    "role": "cd",
+    "source_wrapper": "model_layer/DAC_model_all_layer/vgg19_all_layer_scnorm.py",
+    "original_paths": [
+      "/nfs/test/DAC/logs/vgg19_sc/ImageNet/checkpoints/best.pth"
+    ],
+    "release_path": "checkpoints/surrogates/vgg19_cd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "vgg19",
+    "role": "fd",
+    "source_wrapper": "model_layer/shot_noise/vgg19_all_layer_shot_noise.py",
+    "original_paths": [
+      "/nfs/test/model/Vgg19_finetune/FineVgg19_shot_noise.pth"
+    ],
+    "release_path": "checkpoints/surrogates/vgg19_fd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "res152",
+    "role": "cd",
+    "source_wrapper": "model_layer/DAC_model_all_layer/Res152_all_layer_cc1_direct.py",
+    "original_paths": [
+      "/nfs/test/DAC/logs/dac152_cc1_8/ImageNet/checkpoints/best.pth"
+    ],
+    "release_path": "checkpoints/surrogates/res152_cd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "res152",
+    "role": "fd",
+    "source_wrapper": "model_layer/shot_noise/Res152_all_layer_shot_noise_Finetune.py",
+    "original_paths": [
+      "/nfs/test/model/Res152_finetune/FineRes152_shot_noise_val_1000.pth"
+    ],
+    "release_path": "checkpoints/surrogates/res152_fd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "dense169",
+    "role": "cd",
+    "source_wrapper": "model_layer/DenseNet169_CCM_conv1.py",
+    "original_paths": [
+      "/nfs/test/DAC/logs/densenet169_ccnorm_new/checkpoints/best.pth"
+    ],
+    "release_path": "checkpoints/surrogates/dense169_cd.pth",
+    "found_in_project": false
+  },
+  {
+    "backbone": "dense169",
+    "role": "fd",
+    "source_wrapper": "model_layer/shot_noise/Dense169_all_layer_shot_noise.py",
+    "original_paths": [
+      "/nfs/test/model/DenseNet169_Finetune/FineDensenet169_shot_noise.pth"
+    ],
+    "release_path": "checkpoints/surrogates/dense169_fd.pth",
+    "found_in_project": false
+  }
+]
