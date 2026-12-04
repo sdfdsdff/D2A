@@ -11,6 +11,12 @@ Download the D2A model weights from [Google Drive](https://drive.google.com/driv
 
 For BIA pretrained generator weights, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack). Place them at `checkpoints/bia/<backbone>/netG_BIA_0.pth` before training.
 
+## Dataset
+
+For dataset downloads, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack).
+
+Arrange the **50,000-image ImageNet validation set** as `data/imagenet/val/<class>/<image>` for generator training. For evaluation, copy `configs/paths.example.json` to `configs/paths.local.json` and set the dataset and target checkpoint paths.
+
 ## Environment
 
 Use Python 3.11 and an isolated environment. `requirements.txt` is a proposed compatibility baseline, not a recovered or GPU-tested experiment environment.
@@ -23,14 +29,6 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python check_assets.py
 ```
-
-For GPU execution, install a torch/torchvision build matching your CUDA driver. Default training device is `cuda:0`; `--device cpu` is available for functional checks. ImageNet backbone constructors may download standard torchvision pretrained weights on first use.
-
-## Dataset
-
-For dataset downloads, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack).
-
-Arrange the **50,000-image ImageNet validation set** as `data/imagenet/val/<class>/<image>` for generator training. For evaluation, copy `configs/paths.example.json` to `configs/paths.local.json` and set the dataset and target checkpoint paths.
 
 ## Train
 
