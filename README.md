@@ -32,24 +32,14 @@ python check_assets.py
 
 ## Train
 
+Before training, download the CD and FD model weights and place them in `checkpoints/surrogates/`.
+
 ```bash
-python train.py --backbone vgg16 --train-dir data/imagenet/val --check-only
 python train.py --backbone vgg16 --train-dir data/imagenet/val --num-workers 4
 python train.py --backbone vgg19 --train-dir data/imagenet/val --num-workers 4
 python train.py --backbone res152 --train-dir data/imagenet/val --num-workers 4
 python train.py --backbone dense169 --train-dir data/imagenet/val --num-workers 4
 ```
-
-Defaults: batch size 8, one epoch, Adam learning rate `2e-4`, betas `(0.5, 0.999)`, epsilon `10/255`, equal cosine-loss weights, seed 0. The input transform is resize 256, center crop 224, then tensor conversion. Use `--num-workers 0` on Windows if worker processes are problematic.
-
-| Backbone | CD feature index | FD feature index | Paper layer names |
-|---|---:|---:|---|
-| VGG16 | 26 | 16 | MaxPool.4 / MaxPool.3 |
-| VGG19 | 30 | 27 | MaxPool.4 / MaxPool.4 |
-| ResNet152 | 9 | 14 | layer2.block3 / layer2.block8 |
-| DenseNet169 | 4 | 10 | DenseBlock1 / DenseBlock4 |
-
-Each run saves `run.json`, `train.jsonl`, checkpoints at original zero-based batch indices 3000 and 6000 (when reached), and a separately named final checkpoint. Existing run folders are not overwritten. `--max-batches 1 --output-dir outputs/smoke` is a smoke test, not a reproduction run.
 
 ## Evaluate
 
