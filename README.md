@@ -25,6 +25,8 @@ For GPU execution, install a torch/torchvision build matching your CUDA driver. 
 
 ## Prepare data and weights
 
+For dataset and BIA pretrained generator downloads, refer to the [BIA paper's source repository](https://github.com/Alibaba-AAIG/Beyond-ImageNet-Attack).
+
 1. Arrange the **50,000-image ImageNet validation set** in `ImageFolder` form: `data/imagenet/val/<class>/<image>`. This is the generator training source used in the paper.
 2. Place the eight CD/FD surrogate checkpoints at the paths in `configs/presets.json`, or pass `--cd-checkpoint` and `--fd-checkpoint` explicitly.
 3. Retain the BIA initialization checkpoints in `checkpoints/bia/<backbone>/netG_BIA_0.pth`. Training intentionally requires initialization; it does not silently start from random weights.
