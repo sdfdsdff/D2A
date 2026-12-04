@@ -138,11 +138,11 @@ class BottleneckCCM(nn.Module):
         return out
 
 
-class SCM_CCM_ResNet(models.ResNet):
+class CCM_ResNet(models.ResNet):
     """ResNets without fully connected layer"""
 
     def __init__(self, *args, **kwargs):
-        super(SCM_CCM_ResNet, self).__init__(*args, **kwargs)
+        super(CCM_ResNet, self).__init__(*args, **kwargs)
         self._out_features = self.fc.in_features
         self.resnorm = False
         self.norms = nn.ModuleList([
@@ -183,8 +183,8 @@ model_urls = {
     'wide_resnet50_2': 'https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth',
     'wide_resnet101_2': 'https://download.pytorch.org/models/wide_resnet101_2-32ee1156.pth',
 }
-def _build_scm_ccm_resnet(arch, block, layers, pretrained, progress, **kwargs):
-    model = SCM_CCM_ResNet(block, layers, **kwargs)
+def _build_ccm_resnet(arch, block, layers, pretrained, progress, **kwargs):
+    model = CCM_ResNet(block, layers, **kwargs)
     if pretrained:
         model_dict = model.state_dict()
         pretrained_dict = load_state_dict_from_url(model_urls[arch],
@@ -196,7 +196,7 @@ def _build_scm_ccm_resnet(arch, block, layers, pretrained, progress, **kwargs):
     return model
 
 
-def SCM_CCM_ResNet152(pretrained=True, progress=True, **kwargs):
+def CCM_ResNet152(pretrained=True, progress=True, **kwargs):
     r"""ResNet-50 model from
     `"Deep Residual Learning for Image Recognition" <https://arxiv.org/pdf/1512.03385.pdf>`_
 
@@ -204,7 +204,7 @@ def SCM_CCM_ResNet152(pretrained=True, progress=True, **kwargs):
         pretrained (bool): If True, returns a model pre-trained on ImageNet
         progress (bool): If True, displays a progress bar of the download to stderr
     """
-    return _build_scm_ccm_resnet('resnet152', BottleneckCCM, [3, 8, 36, 3], pretrained, progress,
+    return _build_ccm_resnet('resnet152', BottleneckCCM, [3, 8, 36, 3], pretrained, progress,
                    **kwargs)
 class Classifier(nn.Module):
 
